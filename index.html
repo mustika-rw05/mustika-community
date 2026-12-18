@@ -1,1 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MUSTIKA COMMUNITY</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      color: #172554;
+    }
+    header {
+      background: #123c32;
+      color: white;
+      padding: 28px 20px;
+      text-align: center;
+    }
+    header h1 { margin: 0; letter-spacing: 2px; }
+    main {
+      max-width: 430px;
+      margin: 35px auto;
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 14px;
+      box-shadow: 0 4px 18px #0001;
+    }
+    input, button {
+      width: 100%;
+      padding: 13px;
+      margin-top: 12px;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+    input { border: 1px solid #cbd5e1; }
+    button {
+      background: #17634d;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:hover { background: #104936; }
+    .switch {
+      background: none;
+      color: #17634d;
+      text-decoration: underline;
+    }
+    .hidden { display: none; }
+    #message { font-size: 14px; margin-top: 15px; }
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #64748b;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
 
+<header>
+  <h1>MUSTIKA COMMUNITY</h1>
+  <p>Media Informasi dan Komunikasi Karang Taruna</p>
+</header>
+
+<main>
+  <section class="card" id="register">
+    <h2>Daftar Anggota</h2>
+    <p>Buat akun untuk bergabung bersama kami.</p>
+    <form id="registerForm">
+      <input id="regUser" placeholder="Buat Username" required>
+      <input id="regPass" type="password" placeholder="Buat Password" required minlength="8">
+      <button type="submit">Daftar Sekarang</button>
+    </form>
+    <p>Sudah punya akun?</p>
+    <button class="switch" onclick="showLogin()">Login di sini</button>
+  </section>
+
+  <section class="card hidden" id="login">
+    <h2>Login Anggota</h2>
+    <form id="loginForm">
+      <input id="loginUser" placeholder="Username" required>
+      <input id="loginPass" type="password" placeholder="Password" required>
+      <button type="submit">Masuk</button>
+    </form>
+    <button class="switch" onclick="showRegister()">Belum punya akun? Daftar</button>
+  </section>
+
+  <section class="card hidden" id="dashboard">
+    <h2>Selamat Datang!</h2>
+    <p id="welcome"></p>
+    <p>Akun kamu berhasil masuk.</p>
+    <button onclick="logout()">Keluar</button>
+  </section>
+
+  <p id="message"></p>
+</main>
+
+<footer>
+  © 2026 MUSTIKA COMMUNITY
+  <br>Karang Taruna RW 05
+</footer>
+
+<script>
+  const register = document.getElementById('register');
+  const login = document.getElementById('login');
+  const dashboard = document.getElementById('dashboard');
+  const message = document.getElementById('message');
+
+  function showLogin() {
+    register.classList.add('hidden');
+    login.classList.remove('hidden');
+    message.textContent = '';
+  }
+
+  function showRegister() {
+    login.classList.add('hidden');
+    register.classList.remove('hidden');
+    message.textContent = '';
+  }
+
+  document.getElementById('registerForm').onsubmit = function(e) {
+    e.preventDefault();
+    message.textContent =
+      'Pendaftaran awal berhasil. Sistem persetujuan admin akan diaktifkan pada tahap berikutnya.';
+    message.style.color = '#17634d';
+  };
+
+  document.getElementById('loginForm').onsubmit = function(e) {
+    e.preventDefault();
+    message.textContent =
+      'Sistem login belum terhubung ke database. Tunggu konfigurasi berikutnya.';
+    message.style.color = '#b45309';
+  };
+
+  function logout() {
+    dashboard.classList.add('hidden');
+    showLogin();
+  }
+</script>
+
+</body>
+</html>
